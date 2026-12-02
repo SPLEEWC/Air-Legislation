@@ -18,6 +18,7 @@ const persist = () => { try { localStorage.setItem(SKEY, JSON.stringify(save)); 
 const mainDone = () => MISSIONS.filter(m => !m.final && !m.island).filter(m => save.done[m.id]).length;
 const cayDone = () => MISSIONS.filter(m => m.island === true).every(m => save.done[m.id]);
 const keyDone = () => MISSIONS.filter(m => m.island === 'key').every(m => save.done[m.id]);
+const lagDone = () => MISSIONS.filter(m => m.island === 'lagoon').every(m => save.done[m.id]);
 const RANKS = [[0, 'Apprentice'], [2, 'Mechanic'], [4, 'B1 Engineer'], [6, 'Certifying Staff'], [8, 'Chief Engineer']];
 const rank = () => save.exam >= 8 ? 'Licence Board Approved' : RANKS.filter(r => mainDone() >= r[0]).pop()[1];
 
@@ -179,14 +180,17 @@ const LOC = {
   iNW: [500, -120], iNE: [760, -120], iSE: [760, 120], iSW: [500, 120], iW: [500, 0], iE: [760, 0], bE: [468, 0], bW: [250, 0],
   rdo: [560, 378], doah: [630, 378], sbad: [705, 378], poaf: [560, 402], release: [630, 402], b737: [705, 472],
   c1: [545, 290], c2: [630, 290], c3: [715, 290], c4: [545, 490], c5: [630, 490], c6: [715, 490], doa1m: [590, 390], doa2m: [672, 390], doa3m: [740, 390],
-  kNW: [500, 290], kNE: [760, 290], kSE: [760, 490], kSW: [500, 490], kW: [500, 390], kE: [760, 390], b2S: [630, 272], b2N: [630, 150]
+  kNW: [500, 290], kNE: [760, 290], kSE: [760, 490], kSW: [500, 490], kW: [500, 390], kE: [760, 390], b2S: [630, 272], b2N: [630, 150],
+  licoff: [970, 378], catsch: [1040, 378], certclub: [1115, 378], sch147: [970, 402], hangar145: [1040, 402], examhall: [1115, 402],
+  L1: [955, 290], L2: [1040, 290], L3: [1125, 290], L4: [955, 490], L5: [1040, 490], L6: [1125, 490],
+  lNW: [910, 290], lNE: [1170, 290], lSE: [1170, 490], lSW: [910, 490], lW: [910, 390], lE: [1170, 390], b3E: [882, 390], b3W: [790, 390]
 };
 for (let i = 0; i < NX; i++) for (let j = 0; j < NZ; j++) LOC[`n_${i}_${j}`] = [XL[i], ZL[j]];
 const L = k => ({ x: LOC[k][0], z: LOC[k][1] });
 
 /* ───────── colliders ───────── */
 const COL = [];
-const LAND = [{ x0: -238, x1: 238, z0: -262, z1: 205 }, { x0: -229, x1: -221, z0: 200, z1: 222 }, { x0: 230, x1: 480, z0: -8, z1: 8 }, { x0: 470, x1: 790, z0: -150, z1: 150 }, { x0: 622, x1: 638, z0: 140, z1: 268 }, { x0: 470, x1: 790, z0: 260, z1: 520 }];
+const LAND = [{ x0: -238, x1: 238, z0: -262, z1: 205 }, { x0: -229, x1: -221, z0: 200, z1: 222 }, { x0: 230, x1: 480, z0: -8, z1: 8 }, { x0: 470, x1: 790, z0: -150, z1: 150 }, { x0: 622, x1: 638, z0: 140, z1: 268 }, { x0: 470, x1: 790, z0: 260, z1: 520 }, { x0: 785, x1: 885, z0: 382, z1: 398 }, { x0: 880, x1: 1200, z0: 260, z1: 520 }];
 const onLand = (x, z) => LAND.some(R => x >= R.x0 && x <= R.x1 && z >= R.z0 && z <= R.z1);
 function addCol(cx, cz, w, d, h = 10) { const c = { x0: cx - w / 2, x1: cx + w / 2, z0: cz - d / 2, z1: cz + d / 2, h }; COL.push(c); return c; }
 function pushOut(x, z, r) {
@@ -476,6 +480,31 @@ for (let z = -60; z <= 150; z += 24) { tree(-224 + rnd(-4, 4), z, true); if (Mat
   for (let x = 480; x <= 780; x += 24) { if (Math.abs(x - 482) > 8 && Math.abs(x - 778) > 8) tree(x + rnd(-3, 3), 508 + rnd(-2, 2), true); if (Math.abs(x - 630) > 16 && Math.abs(x - 778) > 8) tree(x + rnd(-3, 3), 270 + rnd(-1, 2), true); }
   for (let z = 305; z <= 480; z += 25) { if (Math.abs(z - 330) > 10 && Math.abs(z - 390) > 14) tree(482 + rnd(-2, 2), z, true); if (Math.abs(z - 390) > 14) tree(778 + rnd(-2, 2), z + 8, true); }
   [[600, 365], [665, 365], [600, 415], [740, 415], [520, 415]].forEach(([x, z]) => tree(x, z));
+}
+/* ───────── Licence Lagoon: fourth island (SAR Part 66 licensing) ───────── */
+{
+  plane(332, 272, noiseTex('#e6d6a2', 3000, 0.1, [30, 25]), 1040, 0.005, 390);
+  plane(300, 240, noiseTex('#5ea85e', 4000, 0.12, [40, 32]), 1040, 0.012, 390);
+  box(100, 0.6, 16, 0x8d9096, 835, -0.28, 390).userData.flat = true;
+  [-1, 1].forEach(sg => box(100, 0.9, 0.35, 0xc9ccd1, 835, 0.45, 390 + sg * 7.8));
+  for (let x = 805; x <= 870; x += 30) box(2.4, 6, 10, 0x7d8188, x, -3.4, 390);
+  const road3 = (x0, z0, x1, z1) => { const horiz = z0 === z1, len = horiz ? x1 - x0 : z1 - z0, t = rTex[0].clone(); t.needsUpdate = true; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1, len / 8);
+    const m = plane(RH * 2, len, new THREE.MeshLambertMaterial({ map: t }), (x0 + x1) / 2, 0.05, (z0 + z1) / 2); if (horiz) m.rotation.z = Math.PI / 2; };
+  road3(767, 390, 903, 390); road3(917, 390, 1163, 390); road3(917, 290, 1163, 290); road3(917, 490, 1163, 490); road3(910, 283, 910, 497); road3(1170, 283, 1170, 497);
+  [[910, 290], [1170, 290], [910, 490], [1170, 490], [910, 390], [1170, 390], [760, 390]].forEach(([x, z]) => plane(RH * 2, RH * 2, 0x363a41, x, 0.055, z));
+  for (let x = 805; x <= 870; x += 32) [-1, 1].forEach(sg => lamp(x, 390 + sg * 8.8, 0, -sg));
+  const ls = textSprite('LICENCE LAGOON ▶\nPart 66 – Maintenance Licensing', { size: 40, scale: 0.06, edge: '#5ad1ff' }); ls.position.set(796, 9, 390); scene.add(ls);
+  bld(970, 340, 44, 30, 16, 0xc9d3e6, 0x2c3550); sign('CAAS LICENSING OFFICE', 970, 21, 356, '#ff8fd8');
+  bld(1040, 340, 36, 28, 12, 0x9fd8f0, 0x2a4a5a); sign('LICENCE CATEGORY SCHOOL', 1040, 17, 355, '#5ad1ff');
+  bld(1115, 340, 40, 28, 12, 0xb7e6bf, 0x2f5a3a); sign('CERTIFYING STAFF CENTRE', 1115, 17, 355, '#8dff9e');
+  bld(970, 440, 44, 30, 14, 0xf3dc8a, 0x5a4a20); sign('SAR-147 TRAINING SCHOOL', 970, 19, 424, '#ffd84d');
+  bld(1040, 440, 36, 28, 13, 0xaab3bf, 0x3e4550); sign('SAR-145 TRAINING HANGAR', 1040, 18, 425, '#ffd84d');
+  bld(1115, 440, 40, 28, 10, 0xe2c6f0, 0x4a3a5a); sign('EXAM HALL · M01–M17', 1115, 15, 425, '#ff8fd8');
+  billboard(970, 16, 340, 0, 'A · B1 · B2 · C', 'Know your category. Stay inside it.', '#1f7ab8', '#0b2a4a');
+  heli(1077, 345, '9V-HVC', 0x5ad1ff, 'Lagoon shuttle');
+  for (let x = 890; x <= 1190; x += 24) { if (Math.abs(x - 888) > 8 && Math.abs(x - 1192) > 8) tree(x + rnd(-3, 3), 508 + rnd(-2, 2), true); if (Math.abs(x - 1192) > 8) tree(x + rnd(-3, 3), 270 + rnd(-1, 2), true); }
+  for (let z = 305; z <= 480; z += 25) { if (Math.abs(z - 330) > 10 && Math.abs(z - 390) > 14) tree(892 + rnd(-1, 1), z, true); if (Math.abs(z - 390) > 14) tree(1190 + rnd(-1, 1), z + 8, true); }
+  [[1005, 365], [1140, 415], [1005, 415], [935, 415]].forEach(([x, z]) => tree(x, z));
 }
 scene.traverse(o => { if (o.isMesh && !o.userData.flat && o !== skyDome && !(o.material && o.material.transparent) && !(o.material && o.material.isMeshBasicMaterial)) { o.castShadow = true; o.receiveShadow = true; } });
 
@@ -838,8 +867,8 @@ function flyStep(pl, dt, c) {
     pl.y = 0; if (sea) { pl.x = px; pl.z = pz; pl.s = 0; }
   }
   // stay within Vista Bay airspace
-  const far = Math.hypot(pl.x - 280, pl.z + 30);
-  if (far > 900 && !gnd) { const want = Math.atan2(280 - pl.x, -(pl.z + 30)); pl.h += wrap(want - pl.h) * Math.min(1, dt * 0.8); if (pl === P.plane && !pl.warn) { pl.warn = 1; toast('Leaving Vista Bay airspace – turning back.'); } } else pl.warn = 0;
+  const far = Math.hypot(pl.x - 480, pl.z - 150);
+  if (far > 1000 && !gnd) { const want = Math.atan2(480 - pl.x, 150 - pl.z); pl.h += wrap(want - pl.h) * Math.min(1, dt * 0.8); if (pl === P.plane && !pl.warn) { pl.warn = 1; toast('Leaving Vista Bay airspace – turning back.'); } } else pl.warn = 0;
   // obstacles: nose, tail and wingtips
   const ch = Math.cos(pl.h), sh = Math.sin(pl.h);
   for (const [lx, lz] of [[0, pl.len / 2], [0, -pl.len / 2], [pl.span / 2, pl.wingZ], [-pl.span / 2, pl.wingZ]]) {
@@ -884,7 +913,7 @@ function heliStep(pl, dt, c) {
   const lf = pl.vx * fx + pl.vz * fz, ls = pl.vx * rx + pl.vz * rz;
   pl.p += (-lf / 34 * 0.3 - pl.p) * Math.min(1, dt * 3); pl.r += (ls / 12 * 0.25 + c.turn * 0.12 * (air ? 1 : 0) - pl.r) * Math.min(1, dt * 3);
   // airspace
-  const far = Math.hypot(pl.x - 280, pl.z + 30); if (far > 900) { pl.vx -= (pl.x - 280) / far * 20 * dt; pl.vz -= (pl.z + 30) / far * 20 * dt; if (pl === P.plane && !pl.warn) { pl.warn = 1; toast('Leaving Vista Bay airspace – turn back.'); } } else pl.warn = 0;
+  const far = Math.hypot(pl.x - 480, pl.z - 150); if (far > 1000) { pl.vx -= (pl.x - 480) / far * 20 * dt; pl.vz -= (pl.z - 150) / far * 20 * dt; if (pl === P.plane && !pl.warn) { pl.warn = 1; toast('Leaving Vista Bay airspace – turn back.'); } } else pl.warn = 0;
   // ground / rooftops / sea
   const gh = groundAt(pl, pl.x, pl.z), sea = !onLand(pl.x, pl.z);
   if (pl.y <= gh) {
@@ -1045,9 +1074,10 @@ function contactMission(k) {
   if (!next) return null; if (k !== 'O' && !CONTACTS[k].island && !save.done.m1) return null; if (next.final && mainDone() < 8) return null; return next;
 }
 const examOpen = () => !!save.done.m9;
-function contactActive(k) { return !!contactMission(k) || (k === 'I' && examOpen()) || (k === 'T' && cayDone()) || (k === 'A' && keyDone()); }
+const ISLES = { true: { name: 'Design Cay', exam: 'T', board: 'Design Board' }, key: { name: 'Compliance Key', exam: 'A', board: 'Compliance Board' }, lagoon: { name: 'Licence Lagoon', exam: 'G', board: 'Part 66 Board' } };
+function contactActive(k) { return !!contactMission(k) || (k === 'I' && examOpen()) || (k === 'T' && cayDone()) || (k === 'A' && keyDone()) || (k === 'G' && lagDone()); }
 // hidden logbook pages
-const PAGE_POS = [[-232, -252], [232, -250], [-160, -130], [186, -146], [40, -150], [-196, -72], [196, -76], [-80, 64], [190, 60], [-232, 100], [-225, 218], [200, 196], [775, -142], [775, 128], [505, 132], [480, -90], [778, 272], [778, 510], [482, 508], [482, 330]];
+const PAGE_POS = [[-232, -252], [232, -250], [-160, -130], [186, -146], [40, -150], [-196, -72], [196, -76], [-80, 64], [190, 60], [-232, 100], [-225, 218], [200, 196], [775, -142], [775, 128], [505, 132], [480, -90], [778, 272], [778, 510], [482, 508], [482, 330], [1192, 272], [1192, 510], [888, 505], [888, 330]];
 const pageRT = PAGE_POS.map(([x, z], i) => {
   if (save.pages[i]) return null;
   const g = new THREE.Group(), pg = box(1.2, 1.6, 0.06, new THREE.MeshBasicMaterial({ color: 0xfff6d8 }), 0, 1.6, 0, g);
@@ -1142,8 +1172,8 @@ function passMission() {
   setTimeout(() => {
     if (m.id === 'm1') help('New contacts on your radar: <b style="color:#7dff8a">C</b> Chief Engineer, <b style="color:#ffcf3f">Q</b> Quality, <b style="color:#ff7ad9">K</b> Captain.', 8000);
     else if (m.final) help('<b style="color:#ff5252">I</b> at the CAAS Office: the <b>Licence Board</b> exam is open.', 8000);
-    else if (m.island) { const isl = m.island, nm = isl === 'key' ? 'Compliance Key' : 'Design Cay';
-      if (isl === 'key' ? keyDone() : cayDone()) help(isl === 'key' ? 'Compliance Key complete! <b style="color:#ffb347">A</b> – Inspector Ravi – has the <b>Compliance Board</b> exam.' : 'Design Cay complete! <b style="color:#9b8cff">T</b> – Dr. Ortiz – has the <b>Design Board</b> exam.', 8000);
+    else if (m.island) { const isl = m.island, I = ISLES[isl], nm = I.name;
+      if (MISSIONS.filter(q => q.island === isl).every(q => save.done[q.id])) help(`${nm} complete! <b style="color:${CONTACTS[I.exam].color}">${I.exam}</b> – ${CONTACTS[I.exam].name} – has the <b>${I.board}</b> exam.`, 8000);
       else { const nx = Object.keys(CONTACTS).find(k => CONTACTS[k].island === isl && contactMission(k)); if (nx) help(`Next on ${nm}: <b style="color:${CONTACTS[nx].color}">${nx}</b> – ${CONTACTS[nx].name}.`, 6000); } }
     else if (mainDone() === 8) help('All contacts done! <b style="color:#ff5252">I</b> – Inspector Farah at the CAAS Office – has the final job.', 8000);
     else { const nx = Object.keys(CONTACTS).find(k => !CONTACTS[k].island && contactMission(k)); if (nx) help(`Next: <b style="color:${CONTACTS[nx].color}">${nx}</b> – ${CONTACTS[nx].name} (${CONTACTS[nx].role}).`, 6000); }
@@ -1157,7 +1187,7 @@ function updateContacts(dt) {
     if (!act || MS || mode !== 'play' || !enter || air) continue;
     if (heat > 0) { toast('Lose your ★ heat first – stay out of sight, or answer at the pink <b style="color:#ff6fc8">R</b> Records Desk.'); continue; }
     if (P.veh) P.veh.vx = P.veh.vz = 0;
-    const m = contactMission(k); if (m) startMission(m); else if (k === 'I') openExam(); else if (k === 'T') openExam('design'); else if (k === 'A') openExam('key');
+    const m = contactMission(k); if (m) startMission(m); else if (k === 'I') openExam(); else if (k === 'T') openExam('design'); else if (k === 'A') openExam('key'); else if (k === 'G') openExam('lagoon');
   }
   // records desk
   const rin = Math.hypot(P.x - recMark.x, P.z - recMark.z) < 3.4, renter = rin && !recMark.was; recMark.was = rin;
@@ -1258,12 +1288,13 @@ function renderMenu() {
     return `<div class="ml"><span class="l" style="background:${c.color}">${k}</span><span><b>${m.name}</b> <span class="muted">· ${m.topic ? TOPICS[m.topic].name : 'All four topics'}</span></span><span>${st}</span></div>`; }).join('')).join('')
       + `<div class="ml" style="margin-top:12px"><span class="l" style="background:#ff5252">L</span><span><b>Licence Board exam</b> <span class="muted">· CAAS Office</span></span><span>${save.exam >= 8 ? `✅ ${save.exam}/10` : examOpen() ? '▶ Available' : '🔒 After the final mission'}</span></div>`
       + `<div class="ml"><span class="l" style="background:#9b8cff">B</span><span><b>Design Board exam</b> <span class="muted">· Design Cay, Dr. Ortiz</span></span><span>${(save.exam2 || 0) >= 8 ? `✅ ${save.exam2}/10` : cayDone() ? '▶ Available' : '🔒 After the six Design Cay missions'}</span></div>`
-      + `<div class="ml"><span class="l" style="background:#ffb347">C</span><span><b>Compliance Board exam</b> <span class="muted">· Compliance Key, Inspector Ravi</span></span><span>${(save.exam3 || 0) >= 8 ? `✅ ${save.exam3}/10` : keyDone() ? '▶ Available' : '🔒 After the eight Compliance Key missions'}</span></div>`;
-  else if (menuTab === 'map') body = '<canvas id="bigmap" width="1050" height="805" style="width:100%;max-height:70vh;object-fit:contain;display:block;margin:auto;border-radius:6px"></canvas><div class="muted" style="text-align:center;margin-top:6px">Coloured letters = contacts · ★ yellow = current objective · R = Records Desk · white arrow = you</div>';
+      + `<div class="ml"><span class="l" style="background:#ffb347">C</span><span><b>Compliance Board exam</b> <span class="muted">· Compliance Key, Inspector Ravi</span></span><span>${(save.exam3 || 0) >= 8 ? `✅ ${save.exam3}/10` : keyDone() ? '▶ Available' : '🔒 After the eight Compliance Key missions'}</span></div>`
+      + `<div class="ml"><span class="l" style="background:#5ad1ff">P</span><span><b>Part 66 Board exam</b> <span class="muted">· Licence Lagoon, Gopal Singh</span></span><span>${(save.exam4 || 0) >= 8 ? `✅ ${save.exam4}/10` : lagDone() ? '▶ Available' : '🔒 After the eight Licence Lagoon missions'}</span></div>`;
+  else if (menuTab === 'map') body = '<canvas id="bigmap" width="1095" height="604" style="width:100%;max-height:70vh;object-fit:contain;display:block;margin:auto;border-radius:6px"></canvas><div class="muted" style="text-align:center;margin-top:6px">Coloured letters = contacts · ★ yellow = current objective · R = Records Desk · white arrow = you</div>';
   else if (menuTab === 'notebook') body = Object.entries(TOPICS).map(([t, o]) => { const ks = Object.keys(FACTS).filter(k => FACTS[k].t === t), n = ks.filter(k => save.facts[k]).length;
     return `<div class="ey" style="--tc:${o.color};margin-top:14px">${o.name} · ${n}/${ks.length}</div>${ks.map(k => factHTML(k, !save.facts[k])).join('')}`; }).join('');
   else if (menuTab === 'stats') { const s = save.stats, f = Object.keys(save.facts).length, nf = Object.keys(FACTS).length;
-    body = `<div class="opts" style="grid-template-columns:repeat(2,1fr)">${[['Missions passed', `${Object.keys(save.done).length}/${MISSIONS.length}`], ['Notebook', `${f}/${nf}`], ['Logbook pages', `${Object.keys(save.pages).length}/${PAGES.length}`], ['Cash', '$' + save.cash], ['First-try answers', s.right], ['Wrong answers', s.wrong], ['Vehicles taken', s.jacked], ['Pedestrians bumped', s.peds], ['Times busted', s.busted], ['Licence Board', save.exam ? save.exam + '/10' : '–'], ['Design Board', save.exam2 ? save.exam2 + '/10' : '–'], ['Compliance Board', save.exam3 ? save.exam3 + '/10' : '–']].map(([a, b]) => `<div class="ml" style="grid-template-columns:1fr auto"><span class="muted">${a}</span><b>${b}</b></div>`).join('')}</div>`; }
+    body = `<div class="opts" style="grid-template-columns:repeat(2,1fr)">${[['Missions passed', `${Object.keys(save.done).length}/${MISSIONS.length}`], ['Notebook', `${f}/${nf}`], ['Logbook pages', `${Object.keys(save.pages).length}/${PAGES.length}`], ['Cash', '$' + save.cash], ['First-try answers', s.right], ['Wrong answers', s.wrong], ['Vehicles taken', s.jacked], ['Pedestrians bumped', s.peds], ['Times busted', s.busted], ['Licence Board', save.exam ? save.exam + '/10' : '–'], ['Design Board', save.exam2 ? save.exam2 + '/10' : '–'], ['Compliance Board', save.exam3 ? save.exam3 + '/10' : '–'], ['Part 66 Board', save.exam4 ? save.exam4 + '/10' : '–']].map(([a, b]) => `<div class="ml" style="grid-template-columns:1fr auto"><span class="muted">${a}</span><b>${b}</b></div>`).join('')}</div>`; }
   else body = `<div class="keys">${TOUCH ? 'Stick: walk / drive (push fully, or hold RUN, to sprint) · ENTER/EXIT: get in or out · BRAKE: handbrake · CAM: camera · ☰: this menu<br>Aircraft: ENTER next to a plane · stick to climb/dive and bank (throttle is automatic, BRAKE slows) · ENTER/EXIT in the air to bail out, again to open the parachute<br>Helicopters: stick to fly forward and turn · ▲ UP / ▼ DOWN to climb and descend' :
     '<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / arrows – walk or drive · hold <kbd>Shift</kbd> to run (uses stamina)<br><kbd>F</kbd> enter / exit / take a vehicle · <kbd>Space</kbd> handbrake · <kbd>H</kbd> horn<br><kbd>R</kbd> radio (Ramp FM / Tower Talk reads your notebook) · <kbd>C</kbd> camera · mouse wheel zoom<br><kbd>Esc</kbd> missions · <kbd>M</kbd> map · <kbd>N</kbd> notebook<br><b>Aircraft</b>: <kbd>F</kbd> next to a plane to board · <kbd>Shift</kbd>/<kbd>E</kbd> throttle up · <kbd>Q</kbd> throttle down · <kbd>S</kbd>/<kbd>↑</kbd> pitch up · <kbd>W</kbd>/<kbd>↓</kbd> pitch down · <kbd>A</kbd><kbd>D</kbd> bank · <kbd>Space</kbd> brakes · <kbd>F</kbd> in the air to bail out, <kbd>F</kbd> again to open the parachute<br><b>Helicopters</b>: <kbd>↑</kbd>/<kbd>Space</kbd> climb · <kbd>↓</kbd>/<kbd>Shift</kbd> descend · <kbd>W</kbd>/<kbd>S</kbd> forward/back · <kbd>A</kbd><kbd>D</kbd> turn · <kbd>←</kbd><kbd>→</kbd> strafe · land on the ground or a rooftop'}</div>
     <div class="fact" style="--tc:#ffc83d;margin-top:12px"><b>How it works.</b> Walk or drive into a contact's coloured marker to start a mission. Taking occupied vehicles, hitting pedestrians, ramming inspectors and wrong calls add <b>★ heat</b>: CAAS inspectors chase you. Stay out of sight to lose it, or clear it by answering a question at the pink <b style="color:#ff6fc8">R</b> Records Desk. If they box you in, you're <b>busted</b>. Hidden <b>logbook pages</b> around the island add notebook entries.</div>`;
@@ -1283,6 +1314,7 @@ function renderMenu() {
 const BOARDS = {
   licence: { bank: () => EXAM, name: 'Licence Board', key: 'exam', ey: 'CAAS Licence Board', who: 'Inspector Farah', color: '#ff5252', game: 'PENCIL WHIP', topics: 'Aircraft Maintenance · Certificate of Release to Service · Certificate of Maintenance Review · Technical Log' },
   design: { bank: () => DEXAM, name: 'Design Board', key: 'exam2', ey: 'Design Cay · Design Board', who: 'Dr. Ortiz', color: '#9b8cff', game: 'PENCIL WHIP – DESIGN CAY', topics: 'Type Certificate · Supplemental Type Certificate · Singapore Technical Standard Order' },
+  lagoon: { bank: () => LEXAM, name: 'Part 66 Board', key: 'exam4', ey: 'Licence Lagoon · Part 66 Board', who: 'Gopal Singh', color: '#5ad1ff', game: 'PENCIL WHIP – LICENCE LAGOON', topics: 'Licence Categories · Application, Validity & Renewal · Type Ratings & Training · Certifying Staff & Privileges' },
   key: { bank: () => CEXAM, name: 'Compliance Board', key: 'exam3', ey: 'Compliance Key · Compliance Board', who: 'Inspector Ravi', color: '#ffb347', game: 'PENCIL WHIP – COMPLIANCE KEY', topics: 'Repair Design Approval · Design Organisation Approval · Production Organisation Approval · Service Bulletins & Airworthiness Directives' }
 };
 function openExam(kind) {
@@ -1304,9 +1336,9 @@ function openExam(kind) {
 }
 
 /* ───────── minimap ───────── */
-const MAPC = document.createElement('canvas'); MAPC.width = 2100; MAPC.height = 1610; const MS_SC = 2; // px per metre; world x -250..800, z -265..540
+const MAPC = document.createElement('canvas'); MAPC.width = 2190; MAPC.height = 1208; const MS_SC = 1.5; // px per metre; world x -250..1210, z -265..540
 const W2M = (x, z) => [(x + 250) * MS_SC, (z + 265) * MS_SC];
-{ const x = MAPC.getContext('2d'); x.fillStyle = '#2b6fa5'; x.fillRect(0, 0, 2100, 1610);
+{ const x = MAPC.getContext('2d'); x.fillStyle = '#2b6fa5'; x.fillRect(0, 0, MAPC.width, MAPC.height);
   const r = (x0, z0, x1, z1, c) => { const [a, b] = W2M(x0, z0), [cc, d] = W2M(x1, z1); x.fillStyle = c; x.fillRect(a, b, cc - a, d - b); };
   r(-238, -262, 238, 212, '#5f9a52'); r(-238, -262, 238, -80, '#9a9ea4'); r(-238, 165, 238, 212, '#d8c890'); r(-229, 205, -221, 222, '#8a6a45'); r(-235, -248, 235, -216, '#4a4e55');
   for (let i = 0; i < NX; i++) r(XL[i] - RH, ZL[0], XL[i] + RH, ZL[NZ - 1], '#3b3f46'); for (let j = 0; j < NZ; j++) r(XL[0], ZL[j] - RH, XL[NX - 1], ZL[j] + RH, ZL[j] <= -80 ? '#7c8188' : '#3b3f46');
@@ -1314,6 +1346,8 @@ const W2M = (x, z) => [(x + 250) * MS_SC, (z + 265) * MS_SC];
   [[232, -7, 500, 7], [500, -7, 760, 7], [500, -127, 760, -113], [500, 113, 760, 127], [493, -127, 507, 127], [753, -127, 767, 127]].forEach(q => r(q[0], q[1], q[2], q[3], '#3b3f46'));
   r(470, 260, 790, 520, '#d8c890'); r(484, 274, 776, 506, '#5f9a52'); r(622, 145, 638, 265, '#3b3f46');
   [[623, 127, 637, 290], [500, 283, 760, 297], [500, 483, 760, 497], [500, 383, 760, 397], [493, 283, 507, 497], [753, 283, 767, 497]].forEach(q => r(q[0], q[1], q[2], q[3], '#3b3f46'));
+  r(880, 260, 1200, 520, '#d8c890'); r(894, 274, 1186, 506, '#5f9a52'); r(785, 382, 885, 398, '#3b3f46');
+  [[767, 383, 1170, 397], [910, 283, 1170, 297], [910, 483, 1170, 497], [903, 283, 917, 497], [1163, 283, 1177, 497]].forEach(q => r(q[0], q[1], q[2], q[3], '#3b3f46'));
   COL.forEach(c => !c.plane && r(c.x0, c.z0, c.x1, c.z1, c.h > 6 ? '#1d2430' : '#3d4654')); }
 const mini = $('mini'), mx = mini.getContext('2d');
 function routePts() {
@@ -1350,8 +1384,8 @@ function drawMini() {
 function drawBigMap(cv) {
   const x = cv.getContext('2d'), k = cv.width / MAPC.width; x.drawImage(MAPC, 0, 0, cv.width, cv.height);
   const at = (wx, wz) => { const [a, b] = W2M(wx, wz); return [a * k, b * k]; };
-  [['Hangar', -160, -124], ['Stand A', -80, -100], ['Stand B', 0, -100], ['Stand C', 80, -100], ['GA Apron', 160, -100], ['Workshop', -160, -52], ['Ops Centre', -80, -50], ['Crew Centre', 0, -52], ['Quality', 80, -52], ['Log Book Archive', 160, -66], ['Training Centre', -160, 52], ['CAAS Office', 80, 54], ['Car park', -80, 44], ['Mall', 0, 120], ['Runway', 0, -232], ['Jetty', -225, 200], ['Bridge', 355, -14], ['DESIGN CAY', 630, -100], ['TC Centre', 560, -58], ['DOA', 630, -58], ['STC Hangar', 705, -58], ['STSO Plant', 560, 58], ['Production', 630, 58], ['Data Vault', 705, 58], ['Test Strip', 630, -138], ['COMPLIANCE KEY', 630, 310], ['Repair Design', 560, 340], ['DOA House', 630, 340], ['SB/AD Centre', 705, 340], ['POA Factory', 560, 440], ['Quality Release', 630, 440], ['9V-VBF', 705, 455]].forEach(([n, wx, wz]) => {
-    const [a, b] = at(wx, wz); x.font = '700 15px Segoe UI, Arial'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineWidth = 4; x.strokeStyle = '#000'; x.strokeText(n, a, b); x.fillStyle = '#fff'; x.fillText(n, a, b); });
+  [['Hangar', -160, -124], ['Stand A', -80, -100], ['Stand B', 0, -100], ['Stand C', 80, -100], ['GA Apron', 160, -100], ['Workshop', -160, -52], ['Ops Centre', -80, -50], ['Crew Centre', 0, -52], ['Quality', 80, -52], ['Log Book Archive', 160, -66], ['Training Centre', -160, 52], ['CAAS Office', 80, 54], ['Car park', -80, 44], ['Mall', 0, 120], ['Runway', 0, -232], ['Jetty', -225, 200], ['Bridge', 355, -14], ['DESIGN CAY', 630, -100], ['TC Centre', 560, -58], ['DOA', 630, -58], ['STC Hangar', 705, -58], ['STSO Plant', 560, 58], ['Production', 630, 58], ['Data Vault', 705, 58], ['Test Strip', 630, -138], ['COMPLIANCE KEY', 630, 310], ['Repair Design', 560, 340], ['DOA House', 630, 340], ['SB/AD Centre', 705, 340], ['POA Factory', 560, 440], ['Quality Release', 630, 440], ['9V-VBF', 705, 455], ['LICENCE LAGOON', 1040, 310], ['Licensing', 970, 340], ['Categories', 1040, 340], ['Certifying', 1115, 340], ['SAR-147', 970, 440], ['SAR-145', 1040, 440], ['Exam Hall', 1115, 440]].forEach(([n, wx, wz]) => {
+    const [a, b] = at(wx, wz); x.font = wx > 400 && n !== n.toUpperCase() ? '600 10px Segoe UI, Arial' : '700 14px Segoe UI, Arial'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineWidth = 4; x.strokeStyle = '#000'; x.strokeText(n, a, b); x.fillStyle = '#fff'; x.fillText(n, a, b); });
   const rp = routePts(); if (rp) { x.strokeStyle = '#ff6fc8'; x.lineWidth = 5; x.beginPath(); rp.forEach(([wx, wz], i) => { const [a, b] = at(wx, wz); i ? x.lineTo(a, b) : x.moveTo(a, b); }); x.stroke(); }
   blips().forEach(b => { const [a, c] = at(b.x, b.z); if (b.dot) { x.fillStyle = b.c; x.beginPath(); x.arc(a, c, 9, 0, 6.283); x.fill(); x.strokeStyle = '#000'; x.lineWidth = 2; x.stroke(); } else { x.fillStyle = '#000'; x.beginPath(); x.arc(a, c, 15, 0, 6.283); x.fill(); x.fillStyle = b.c; x.font = '900 20px Impact, Arial Black'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(b.t, a, c + 1); } });
   pageRT.forEach(p => { if (p && Object.keys(save.pages).length >= 6) { const [a, c] = at(p.x, p.z); x.fillStyle = '#fff6d8'; x.fillRect(a - 4, c - 5, 8, 10); } });
@@ -1400,7 +1434,7 @@ function title() {
       <div class="opts" style="grid-template-columns:repeat(2,1fr);margin-top:12px">${Object.entries(TOPICS).map(([k, t]) => { const ks = Object.keys(FACTS).filter(f => FACTS[f].t === k), n = ks.filter(f => save.facts[f]).length; return `<div class="ml" style="grid-template-columns:auto 1fr auto"><span style="width:12px;height:12px;border-radius:50%;background:${t.color}"></span><b>${t.name}</b><span class="muted">${n}/${ks.length}</span></div>`; }).join('')}</div>
       <div class="row"><input type="text" id="nm" maxlength="18" placeholder="Your name (for the certificate)" value="${esc(save.name)}" autocomplete="off" style="flex:1;min-width:200px"></div>
       <div class="keys" style="margin-top:10px">${TOUCH ? 'Left stick: walk/drive · RUN: sprint · ENTER/EXIT button: get in vehicles · BRAKE: handbrake' : '<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> walk / drive · <kbd>Shift</kbd> run · <kbd>F</kbd> enter or take a vehicle · <kbd>Space</kbd> handbrake · <kbd>Esc</kbd> menu · <kbd>M</kbd> map · <kbd>N</kbd> notebook'}</div>
-      <div class="row sp"><span class="muted">${started ? `${Object.keys(save.done).length}/${MISSIONS.length} missions · $${save.cash} · progress saved on this device` : `${MISSIONS.length} missions on three islands · ${PAGES.length} hidden logbook pages · two exams`}</span>
+      <div class="row sp"><span class="muted">${started ? `${Object.keys(save.done).length}/${MISSIONS.length} missions · $${save.cash} · progress saved on this device` : `${MISSIONS.length} missions on four islands · ${PAGES.length} hidden logbook pages · two exams`}</span>
       <div class="row" style="margin:0">${started ? '<button class="btn g" id="reset">New game</button>' : ''}<button class="btn" id="start" style="font-size:24px;padding:12px 30px">${started ? 'Continue ▸' : 'Start ▸'}</button></div></div>
     </div></div>`);
   mode = 'title';
@@ -1416,7 +1450,7 @@ function begin() {
       ['N', 'But a crew called <b>PENCIL WHIP</b> has been signing off work that was never done.'],
       ['N', "You're a newly licensed aircraft engineer. Work for the contacts on your radar, learn the rules, and shut Pencil Whip down."],
       ['N', "Drive anything – press <b>F</b> near a vehicle. Break the rules and <b>CAAS inspectors</b> come after you <b style=\"color:#ff4b4b\">★</b>."],
-      ['N', "And east across the bridge lies <b>Design Cay</b> – the island where aircraft designs get approved: Type Certificates, STCs and STSOs. South of it, across another bridge, is <b>Compliance Key</b>: repairs, DOA, POA, Service Bulletins and ADs."]
+      ['N', "And east across the bridge lies <b>Design Cay</b> – the island where aircraft designs get approved: Type Certificates, STCs and STSOs. South of it, across another bridge, is <b>Compliance Key</b>: repairs, DOA, POA, Service Bulletins and ADs. And east of that, <b>Licence Lagoon</b>: Part 66 maintenance licences."]
     ], () => { save.intro = true; persist(); help('Head to <b style="color:#4fc3ff">O</b> on your radar – Rina at the <b>Ops Centre</b>. Walk into her blue marker.', 9000); });
   } else { const nx = Object.keys(CONTACTS).find(k => !CONTACTS[k].island && contactMission(k)); if (nx) help(`Next: <b style="color:${CONTACTS[nx].color}">${nx}</b> – ${CONTACTS[nx].name}.`, 6000); }
 }
@@ -1425,7 +1459,7 @@ function begin() {
 { const t = L('training'); P.x = t.x - 4; P.z = t.z + 4; P.h = Math.PI * 0.75; }
 spawnVeh('van', -150, 14, -Math.PI / 2); spawnVeh('sedan', -172, 14, Math.PI / 2, null, 0xd8343a);
 spawnVeh('follow', -138, -94, Math.PI / 2); spawnVeh('tug', -62, -96, Math.PI / 2); spawnVeh('tug', 18, -96, -Math.PI / 2); spawnVeh('cart', 100, -96, Math.PI / 2); spawnVeh('truck', 140, -96, -Math.PI / 2);
-spawnVeh('van', -100, -14, 0); spawnVeh('van', 600, 22, Math.PI / 2); spawnVeh('sedan', 668, -22, -Math.PI / 2, null, 0x5b4bc4); spawnVeh('follow', 520, -132, Math.PI / 2); spawnVeh('van', 597, 410, Math.PI / 2, null, 0x7a3db8); spawnVeh('tug', 672, 470, -Math.PI / 2); spawnVeh('cart', 46, -14, Math.PI); spawnVeh('caas', 64, 16, Math.PI / 2); spawnVeh('caas', 96, 16, -Math.PI / 2);
+spawnVeh('van', -100, -14, 0); spawnVeh('van', 600, 22, Math.PI / 2); spawnVeh('sedan', 668, -22, -Math.PI / 2, null, 0x5b4bc4); spawnVeh('follow', 520, -132, Math.PI / 2); spawnVeh('van', 597, 410, Math.PI / 2, null, 0x7a3db8); spawnVeh('tug', 672, 470, -Math.PI / 2); spawnVeh('van', 1005, 410, Math.PI / 2, null, 0x1f7ab8); spawnVeh('sedan', 1150, 370, -Math.PI / 2, null, 0x2f8f4a); spawnVeh('cart', 46, -14, Math.PI); spawnVeh('caas', 64, 16, Math.PI / 2); spawnVeh('caas', 96, 16, -Math.PI / 2);
 for (let i = 0; i < 4; i++) for (let k = 0; k < 2; k++) if (Math.random() < 0.8) spawnVeh(Math.random() < 0.2 ? 'van' : 'sedan', -98 + i * 9, 36 + k * 16, k ? Math.PI : 0);
 for (let i = 0; i < 12; i++) spawnTraffic(false, false);
 for (let i = 0; i < 4; i++) spawnTraffic(false, true);
@@ -1449,7 +1483,8 @@ function update(dt) {
   $('clock').textContent = clockStr();
   document.body.classList.toggle('inveh', !!(P.veh || P.plane)); document.body.classList.toggle('inheli', !!(P.plane && P.plane.T.heli));
   updatePlanes(dt);
-  if (!save.key && P.x > 470 && P.z > 258 && !P.plane && !P.para) { save.key = 1; persist(); big('COMPLIANCE KEY', 'Repairs · DOA · POA · SB / AD', '', 3200); help('Contacts here: <b style="color:#ff6b8b">M</b> Repair Design · <b style="color:#7fb2ff">D</b> DOA · <b style="color:#c6e85a">F</b> POA Factory · <b style="color:#ffb347">A</b> SB / AD. Finish all eight for the <b>Compliance Board</b> exam.', 10000); }
+  if (!save.lag && P.x > 880 && P.z > 258 && !P.plane && !P.para) { save.lag = 1; persist(); big('LICENCE LAGOON', 'SAR Part 66 · Aircraft Maintenance Licensing', '', 3200); help('Contacts here: <b style="color:#5ad1ff">E</b> Licence categories · <b style="color:#ff8fd8">G</b> Applying & renewing · <b style="color:#ffd84d">J</b> Type ratings & training · <b style="color:#8dff9e">V</b> Certifying staff. Finish all eight for the <b>Part 66 Board</b> exam.', 10000); }
+  if (!save.key && P.x > 470 && P.x < 800 && P.z > 258 && !P.plane && !P.para) { save.key = 1; persist(); big('COMPLIANCE KEY', 'Repairs · DOA · POA · SB / AD', '', 3200); help('Contacts here: <b style="color:#ff6b8b">M</b> Repair Design · <b style="color:#7fb2ff">D</b> DOA · <b style="color:#c6e85a">F</b> POA Factory · <b style="color:#ffb347">A</b> SB / AD. Finish all eight for the <b>Compliance Board</b> exam.', 10000); }
   if (!save.cay && P.x > 470 && P.z < 160 && !P.plane && !P.para) { save.cay = 1; persist(); big('DESIGN CAY', 'Type Certificate · STC · STSO', '', 3200); help('Contacts here: <b style="color:#9b8cff">T</b> Type Certification · <b style="color:#ff9b42">S</b> STC Mod Hangar · <b style="color:#3fe0c5">P</b> STSO Parts Plant. Finish all six for the <b>Design Board</b> exam.', 10000); }
   updateMission(dt); updateContacts(dt);
   trafficT -= dt; if (trafficT <= 0) { trafficT = 3; const n = vehicles.filter(v => v.ai.role === 'traffic' && v.driver === 'npc').length; if (n < 14 && vehicles.length < 48) spawnTraffic(true, Math.random() < 0.25); }
