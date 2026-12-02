@@ -32,6 +32,14 @@ South of Design Cay, across a second bridge (or by air), **Compliance Key** cove
 - **A – Inspector Ravi, SB/AD Bulletin Centre**: who issues Service Bulletins (optional), Airworthiness Directives (mandatory, SAR Part 39), how an AD can mandate an SB, and the 2011 B737-300 lap-joint case study with the parked 9V-VBF.
 - Eight missions, four more hidden logbook pages, and a **Compliance Board** exam with its own certificate once all eight are done. Available from the start.
 
+## Licence Lagoon (fourth island)
+East of Compliance Key, across a third bridge (or by air – there's a helicopter, 9V-HVC, on the island), **Licence Lagoon** covers **SAR Part 66 – Aircraft Maintenance Licensing**, slides 97–113:
+- **E – Evan Koh, Licence Category School**: Cat A / B1 / B2 / C, sub-categories (A1–A4, B1.1–B1.4), B1 vs B2 on avionics, Cat A limited to endorsed tasks you personally performed.
+- **G – Gopal Singh, CAAS Licensing Office**: applying (21+, English, a demonstrated need, knowledge and experience), 2-year validity, renewing 1–3 months before expiry, lapsed licences (under/over 24 months, M09 & M10), no back-dating.
+- **J – Jasmine Wong, SAR-147 Training School**: aircraft (engine) type ratings, certifying only on endorsed types, who gives Cat A task, type theory and type practical training.
+- **V – Vikram Das, Certifying Staff Centre**: who needs an AML, why an AML alone isn't enough (SAR-145 certification authorisation, 6 months in 2 years), and staying within the licence's limits.
+- Eight missions, four more hidden logbook pages, and a **Part 66 Board** exam with its own certificate once all eight are done. Available from the start.
+
 ## Graphics
 - Day–night cycle (one game hour every 30 seconds) with a sunset sky, stars, lit windows, street lamps and headlights at night; the clock is under your cash.
 - Real-time shadows, glossy reflective car paint and glass, animated sea, tyre smoke and skid marks, crash dust, curbs, crossings, shop fronts and rooftop billboards.

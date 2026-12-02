@@ -11,7 +11,11 @@ const TOPICS = {
   rda:  { name: 'Repair Design Approval', color: '#ff6b8b', island: 'key' },
   doa:  { name: 'Design Organisation Approval', color: '#7fb2ff', island: 'key' },
   poa:  { name: 'Production Organisation Approval', color: '#c6e85a', island: 'key' },
-  sbad: { name: 'Service Bulletins & Airworthiness Directives', color: '#ffb347', island: 'key' }
+  sbad: { name: 'Service Bulletins & Airworthiness Directives', color: '#ffb347', island: 'key' },
+  lcat: { name: 'Licence Categories', color: '#5ad1ff', island: 'lagoon' },
+  lapp: { name: 'Application, Validity & Renewal', color: '#ff8fd8', island: 'lagoon' },
+  ltyp: { name: 'Type Ratings & Training', color: '#ffd84d', island: 'lagoon' },
+  lcrt: { name: 'Certifying Staff & Privileges', color: '#8dff9e', island: 'lagoon' }
 };
 
 /* Notebook facts – unlocked by mission dialogue and hidden logbook pages */
@@ -87,11 +91,34 @@ const FACTS = {
   ad3:  { t: 'sbad', s: 'Slide 93', x: '<b>No aircraft shall fly</b> unless it complies with <b>each applicable AD</b> – or an alternative means of compliance – <b>within the compliance time</b>.' },
   ad4:  { t: 'sbad', s: 'Slide 96', x: '1 Apr 2011: a B737-300 made an emergency landing after <b>in-flight fatigue failure of fuselage rivet lap joints</b>. Boeing issued an <b>SB 2 days later</b>; the FAA issued an <b>Emergency AD 4 days later</b> mandating inspections.' },
   ad5:  { t: 'sbad', s: 'Slide 95 · SAR 39', x: 'CAAS may issue an AD if it believes on reasonable grounds that an <b>unsafe condition</b> exists and is likely to exist or develop in other aircraft or components of the <b>same design</b>.' },
-  ad6:  { t: 'sbad', s: 'Slide 94', x: 'FAA ADs are <b>legally enforceable</b> regulations (14 CFR Part 39) to correct an unsafe condition in a product – aircraft, engine, propeller or appliance. Urgent cases use an <b>Emergency AD</b>.' }
+  ad6:  { t: 'sbad', s: 'Slide 94', x: 'FAA ADs are <b>legally enforceable</b> regulations (14 CFR Part 39) to correct an unsafe condition in a product – aircraft, engine, propeller or appliance. Urgent cases use an <b>Emergency AD</b>.' },
+  // ── Licence Lagoon (SAR Part 66 – Aircraft Maintenance Licensing) ──
+  lc1:  { t: 'lcat', s: 'Slide 98', x: 'SAR Part 66 ensures safety and airworthiness through proper <b>maintenance and certification of personnel</b>. It covers licensing of mechanics, technicians and engineers: <b>AML categories, eligibility, examination, privileges</b> and continuing airworthiness responsibilities.' },
+  lc2:  { t: 'lcat', s: 'Slide 100', x: 'AML categories: <b>Cat A</b> – release to service after <b>simple</b> maintenance tasks · <b>Cat B1</b> – after maintenance on <b>mechanical and electrical</b> systems · <b>Cat B2</b> – after maintenance on <b>avionics and electrical</b> systems.' },
+  lc3:  { t: 'lcat', s: 'Slide 105', x: '<b>Cat C</b> permits the holder to issue CRS following <b>base maintenance</b> on aircraft.' },
+  lc4:  { t: 'lcat', s: 'Slide 101 · SAR 66.1', x: 'Sub-categories: <b>A1</b> aeroplanes turbine · <b>A2</b> aeroplanes piston · <b>A3</b> helicopter turbine · <b>A4</b> helicopter piston · <b>B1.1</b> aeroplanes turbine · <b>B1.2</b> aeroplanes piston · <b>B1.3</b> helicopter turbine · <b>B1.4</b> helicopter piston.' },
+  lc5:  { t: 'lcat', s: 'Slide 102 · SAR 66.20', x: '<b>Cat A</b>: CRS after minor scheduled line maintenance and simple tasks, within the tasks <b>endorsed on the authorisation</b>, and only for work the holder <b>personally performed</b>.' },
+  lc6:  { t: 'lcat', s: 'Slide 103 · SAR 66.20', x: '<b>Cat B1</b>: structure, powerplant, mechanical and electrical systems, plus avionics work needing only <b>simple tests</b>. <b>No troubleshooting on avionics</b>. B1 <b>automatically includes</b> the matching A sub-category.' },
+  lc7:  { t: 'lcat', s: 'Slide 104 · SAR 66.20', x: '<b>Cat B2</b>: avionic and electrical systems, plus electrical and avionics tasks within powerplant and mechanical systems requiring simple tests.' },
+  ap1:  { t: 'lapp', s: 'Slide 106 · SAR 66.10', x: 'An AML applicant must be <b>21 years old or above</b>, able to <b>read, write and communicate in English</b> to an understandable level, and able to <b>demonstrate a need</b> to hold the licence.' },
+  ap2:  { t: 'lapp', s: 'Slide 106', x: 'A SAR-66 AML is valid for <b>not more than 2 years</b> from the date of issue or renewal, unless suspended or revoked.' },
+  ap3:  { t: 'lapp', s: 'Slide 106', x: 'Applicants must meet the <b>basic knowledge</b> requirement (SAR 66.25) and the <b>experience</b> requirement (SAR 66.30).' },
+  ap4:  { t: 'lapp', s: 'Slide 112 · SAR 66.40', x: 'Apply to renew <b>at least 1 month but not more than 3 months before</b> the licence expires.' },
+  ap5:  { t: 'lapp', s: 'Slide 112', x: 'Lapsed <b>less than 24 months</b>: renewed only for the <b>remaining period up to 24 months from the last expiry</b> – but the full 24-month fee is payable.' },
+  ap6:  { t: 'lapp', s: 'Slide 112', x: 'Lapsed <b>more than 24 months</b>: revalidated only after passing at least modules <b>M09 and M10</b> (and others the Authority decides).' },
+  ap7:  { t: 'lapp', s: 'Slide 112', x: 'Renewal <b>cannot be back-dated</b> – any certification made while the licence had lapsed is <b>illegal</b>.' },
+  tr1:  { t: 'ltyp', s: 'Slide 107 · SAR 66.45', x: 'Type ratings are shown as <b>aircraft (engine)</b> combinations, e.g. Boeing 777 (GE90), Boeing 777 (RR Trent 800), Airbus A320 (CFM56), Airbus A320 (IAE V2500).' },
+  tr2:  { t: 'ltyp', s: 'Slide 107', x: 'A licence holder may exercise certification privileges <b>only on the aircraft types endorsed</b> on the licence.' },
+  tr3:  { t: 'ltyp', s: 'Slide 108', x: '<b>Cat A specific task training</b> is given by a <b>SAR-145</b> maintenance organisation or a <b>SAR-147</b> training organisation.' },
+  tr4:  { t: 'ltyp', s: 'Slide 109', x: 'B1/B2 <b>type THEORY</b> training: by a <b>SAR-147</b> training organisation. Type <b>PRACTICAL</b> training: by a <b>SAR-145</b> or <b>SAR-147</b> organisation.' },
+  cs1:  { t: 'lcrt', s: 'Slide 99', x: 'A SAR-66 AML is needed by <b>certifying staff</b> responsible for issuing the <b>CRS</b> for Singapore-registered aircraft.' },
+  cs2:  { t: 'lcrt', s: 'Slide 110', x: 'An AML <b>alone</b> does not permit issuing a CRS: the holder also needs a <b>SAR-145 certification authorisation</b> from an approved maintenance organisation.' },
+  cs3:  { t: 'lcrt', s: 'Slide 110', x: 'Certifying staff need <b>6 months</b> of relevant maintenance experience in the <b>preceding 2 years</b>.' },
+  cs4:  { t: 'lcrt', s: 'Slide 113', x: 'AML privileges and limits: perform maintenance <b>within the scope of the category</b>, certify release to service, work <b>within the limitations of the licence and competence</b>, and keep up <b>ongoing training</b>.' }
 };
 
 /* Hidden logbook pages (collectibles) – each reveals a fact */
-const PAGES = ['mx3', 'mx6', 'mx9', 'crs2', 'crs6', 'crs9', 'cmr3', 'cmr4', 'cmr5', 'tl4', 'tl5', 'tl6', 'tc3', 'stc2', 'stc7', 'so3', 'rp2', 'doa4', 'poa5', 'ad6'];
+const PAGES = ['mx3', 'mx6', 'mx9', 'crs2', 'crs6', 'crs9', 'cmr3', 'cmr4', 'cmr5', 'tl4', 'tl5', 'tl6', 'tc3', 'stc2', 'stc7', 'so3', 'rp2', 'doa4', 'poa5', 'ad6', 'lc4', 'ap5', 'tr1', 'cs4'];
 
 const CONTACTS = {
   O: { name: 'Rina Okafor', role: 'Maintenance Planning', loc: 'ops',     color: '#4fc3ff', look: { shirt: 0x2b7bd6, hat: 0xffffff } },
@@ -105,7 +132,11 @@ const CONTACTS = {
   M: { name: 'Hana Yusof', role: 'Repair Design Engineer · Compliance Key', loc: 'rdo', color: '#ff6b8b', island: 'key', look: { shirt: 0xc2335a, hat: 0xffffff } },
   D: { name: 'Victor Tan', role: 'Head of Design (DOA) · Compliance Key', loc: 'doah', color: '#7fb2ff', island: 'key', look: { shirt: 0x2f5fbf, hat: 0x111a33 } },
   F: { name: 'Grace Lee', role: 'POA Factory Manager · Compliance Key', loc: 'poaf', color: '#c6e85a', island: 'key', look: { shirt: 0x6f8f1f, hat: 0xffd21a } },
-  A: { name: 'Inspector Ravi', role: 'CAAS Continuing Airworthiness · Compliance Key', loc: 'sbad', color: '#ffb347', island: 'key', look: { shirt: 0x1a237e, hat: 0x1a237e } }
+  A: { name: 'Inspector Ravi', role: 'CAAS Continuing Airworthiness · Compliance Key', loc: 'sbad', color: '#ffb347', island: 'key', look: { shirt: 0x1a237e, hat: 0x1a237e } },
+  E: { name: 'Evan Koh', role: 'Licence Category School · Licence Lagoon', loc: 'catsch', color: '#5ad1ff', island: 'lagoon', look: { shirt: 0x1f7ab8, hat: 0xffffff } },
+  G: { name: 'Gopal Singh', role: 'CAAS Licensing Officer · Licence Lagoon', loc: 'licoff', color: '#ff8fd8', island: 'lagoon', look: { shirt: 0x1a237e, hat: 0x1a237e } },
+  J: { name: 'Jasmine Wong', role: 'SAR-147 Training School · Licence Lagoon', loc: 'sch147', color: '#ffd84d', island: 'lagoon', look: { shirt: 0xc79a00, hat: 0x222222 } },
+  V: { name: 'Vikram Das', role: 'Certifying Staff Mentor · Licence Lagoon', loc: 'certclub', color: '#8dff9e', island: 'lagoon', look: { shirt: 0x2f8f4a, hat: 0xffd21a } }
 };
 
 const Q = (q, a, wrong, why, s) => ({ t: 'quiz', q, a, wrong, why, s });
@@ -502,6 +533,139 @@ const MISSIONS = [
   { t: 'talk', lines: [['A', "The operator is towing 9V-VBF out <b>without complying</b> with the AD! Stop that tug!", 'ad3']] },
   { t: 'chase', veh: 'tug', route: ['c5', 'kSW', 'kW', 'kNW', 'c2', 'b2S', 'b2N'], hits: 3, text: 'Stop the tug before the non-compliant aircraft leaves the island! <b>Ram it 3 times.</b>', who: 'Non-compliant tow' },
   Q('In the 2011 B737 lap-joint case, what came four days after the event?', 'An FAA Emergency AD mandating inspections', ['A Boeing Service Bulletin', 'A new Type Certificate'], 'Slide 96: Boeing SB after 2 days; FAA Emergency AD after 4 days.', 'Slide 96')
+] },
+/* ───── Licence Lagoon · E · Licence categories ───── */
+{ id: 'l1', c: 'E', island: 'lagoon', topic: 'lcat', name: 'Alphabet Soup', cash: 800, steps: [
+  { t: 'talk', lines: [
+    ['E', "Welcome to <b>Licence Lagoon</b> – home of <b>SAR Part 66</b>, Aircraft Maintenance Licensing. I'm Evan Koh."],
+    ['E', "Part 66 keeps aircraft safe by making sure the people who maintain and certify them are properly licensed – categories, eligibility, exams and privileges.", 'lc1'],
+    ['E', "The categories: <b>Cat A</b> – simple maintenance tasks. <b>B1</b> – mechanical and electrical systems. <b>B2</b> – avionics and electrical systems.", 'lc2'],
+    ['E', "And <b>Cat C</b> – release to service after <b>base maintenance</b> on the aircraft.", 'lc3']] },
+  { t: 'sort', title: 'Which category?', prompt: 'Which licence category certifies each job?', bins: ['Cat A', 'B1', 'B2', 'Cat C'],
+    items: [['A minor scheduled line task you did yourself', 0], ['Engine (powerplant) component change', 1], ['Radio and navigation (avionics) system repair', 2], ['Release after a base maintenance check', 3]],
+    why: 'Cat A simple tasks · B1 mechanical/electrical/powerplant · B2 avionics/electrical · Cat C base maintenance.' },
+  { t: 'talk', lines: [
+    ['E', "Careful with B1: it covers structure, powerplant, mechanical and electrical systems, plus avionics jobs that need only a <b>simple test</b> – but <b>no avionics troubleshooting</b>.", 'lc6'],
+    ['E', "B2 covers avionics and electrical systems – including electrical and avionics tasks <b>inside</b> the powerplant and mechanical systems that need simple tests.", 'lc7']] },
+  { t: 'choose', time: 70, text: 'An autopilot computer keeps failing and needs <b>troubleshooting</b> before it is replaced. <b>Which licence holder should certify the job?</b>', opts: [
+    { loc: 'L4', label: 'B2\navionics & electrical', ok: true },
+    { loc: 'L5', label: 'B1\nmechanical & electrical', ok: false, why: 'B1 may only do avionics work that needs a simple test – no troubleshooting on avionics.' },
+    { loc: 'L6', label: 'CAT A\nsimple tasks', ok: false, why: 'Cat A covers simple, minor scheduled tasks only.' }],
+    why: 'Avionics troubleshooting belongs to B2.' },
+  Q('Which category certifies release to service after BASE maintenance on the aircraft?', 'Cat C', ['Cat A', 'B2'], 'Slide 105: Category C – CRS following base maintenance on aircraft.', 'Slide 105')
+] },
+{ id: 'l2', c: 'E', island: 'lagoon', topic: 'lcat', name: 'Sub-categories', cash: 1000, steps: [
+  { t: 'talk', lines: [
+    ['E', "Each category splits by aircraft and engine: <b>A1/B1.1</b> aeroplanes turbine · <b>A2/B1.2</b> aeroplanes piston · <b>A3/B1.3</b> helicopter turbine · <b>A4/B1.4</b> helicopter piston.", 'lc4'],
+    ['E', "Cat A is narrow: minor scheduled line tasks, only those <b>endorsed on the authorisation</b>, and only for work you <b>personally performed</b>.", 'lc5']] },
+  { t: 'choose', time: 70, text: 'A <b>turbine helicopter</b> needs an engine change certified. <b>Which B1 sub-category?</b>', opts: [
+    { loc: 'L1', label: 'B1.3\nhelicopter turbine', ok: true },
+    { loc: 'L2', label: 'B1.1\naeroplane turbine', ok: false, why: 'B1.1 is for turbine aeroplanes, not helicopters.' },
+    { loc: 'L3', label: 'B1.4\nhelicopter piston', ok: false, why: 'B1.4 is for piston helicopters – this one is turbine.' }],
+    why: 'Helicopter + turbine = B1.3.' },
+  { t: 'choose', time: 70, text: 'A <b>B1.1</b> licence automatically includes which <b>A sub-category</b>?', opts: [
+    { loc: 'L4', label: 'A1\naeroplanes turbine', ok: true },
+    { loc: 'L5', label: 'A2\naeroplanes piston', ok: false, why: 'B1 includes the matching A sub-category – B1.1 (aeroplanes turbine) matches A1.' },
+    { loc: 'L6', label: 'A3\nhelicopter turbine', ok: false, why: 'A3 is for helicopters; B1.1 is aeroplanes turbine, so it includes A1.' }],
+    why: 'B1 automatically includes the appropriate A sub-category: B1.1 → A1.' },
+  { t: 'talk', lines: [['E', "Someone's been printing fake licences with made-up categories. Their van is heading for the bridge – stop it!"]] },
+  { t: 'chase', veh: 'van', route: ['lNE', 'lE', 'lSE', 'lSW', 'lW', 'b3E', 'b3W'], hits: 3, text: 'Stop the fake-licence van before it crosses the bridge! <b>Ram it 3 times.</b>', who: 'Fake licences' },
+  Q('A Cat A holder may certify…', 'Only endorsed minor tasks they personally performed', ['Any task done by their team', 'Base maintenance checks'], 'Slide 102: privileges restricted to work the authorisation holder has personally performed.', 'Slide 102')
+] },
+/* ───── Licence Lagoon · G · Application, validity & renewal ───── */
+{ id: 'l3', c: 'G', island: 'lagoon', topic: 'lapp', name: 'Apply Here', cash: 800, steps: [
+  { t: 'talk', lines: [
+    ['G', "Gopal Singh, CAAS Licensing. To get a SAR-66 AML you must be <b>21 or older</b>, able to <b>read, write and communicate in English</b>, and able to <b>show you need the licence</b>.", 'ap1'],
+    ['G', "You also have to meet the <b>basic knowledge</b> requirement – SAR 66.25 – and the <b>experience</b> requirement – SAR 66.30.", 'ap3'],
+    ['G', "Three people are queuing outside. Only one can apply today."]] },
+  { t: 'choose', time: 90, people: true, text: 'Find the applicant who <b>meets the SAR 66.10 requirements</b>.', opts: [
+    { loc: 'L1', label: 'MEI · 23\nfluent English\nworks at a SAR-145 hangar', ok: true },
+    { loc: 'L2', label: 'BEN · 19\nfluent English\nworks at a SAR-145 hangar', ok: false, why: 'Applicants must be 21 years old or above.' },
+    { loc: 'L3', label: 'LUCA · 30\ncannot read English\nworks at a SAR-145 hangar', ok: false, why: 'Applicants must be able to read, write and communicate in English to an understandable level.' }],
+    why: 'Mei is over 21, communicates in English and needs the licence for her job.' },
+  { t: 'talk', lines: [['G', "Once issued, the AML is valid for <b>not more than 2 years</b> from issue or renewal – unless it is suspended or revoked.", 'ap2']] },
+  { t: 'check', title: 'AML application', prompt: 'What does an AML applicant need? Select ALL that apply.',
+    items: [['Aged 21 or above', true], ['Reads, writes and communicates in English', true], ['Can demonstrate a need for the licence', true], ['Meets the basic knowledge and experience requirements', true], ['Holds a private pilot licence', false], ['At least 8 years of experience', false]],
+    why: 'Slide 106: 21+, English, a demonstrated need, plus basic knowledge (66.25) and experience (66.30).' },
+  Q('How long is a SAR-66 AML valid for?', 'Not more than 2 years from issue or renewal', ['5 years', 'For life'], 'Slide 106.', 'Slide 106')
+] },
+{ id: 'l4', c: 'G', island: 'lagoon', topic: 'lapp', name: 'Lapsed!', cash: 1000, steps: [
+  { t: 'talk', lines: [
+    ['G', "Renewals, SAR 66.40: apply <b>at least 1 month but not more than 3 months before</b> the licence expires.", 'ap4'],
+    ['G', "Lapsed <b>under 24 months</b>? It's renewed only for the <b>remaining period up to 24 months from the last expiry</b> – and you still pay the full 24-month fee.", 'ap5'],
+    ['G', "Lapsed <b>over 24 months</b>? You must first pass at least modules <b>M09 and M10</b>.", 'ap6']] },
+  { t: 'choose', time: 70, text: 'Your licence expires on <b>30 June</b>. <b>When should you apply to renew?</b>', opts: [
+    { loc: 'L4', label: 'BETWEEN 31 MAR\nAND 31 MAY', ok: true },
+    { loc: 'L5', label: '1 JULY\nthe day after expiry', ok: false, why: 'Apply at least 1 month before expiry – not after it.' },
+    { loc: 'L6', label: '1 JANUARY\n6 months early', ok: false, why: 'Not more than 3 months before expiry.' }],
+    why: '1 to 3 months before 30 June = 31 March to 31 May.' },
+  { t: 'sort', title: 'Lapsed licences', prompt: 'What does each lapsed licence holder need?', bins: ['Renew (remaining period, 24-month fee)', 'Pass M09 & M10 first'],
+    items: [['Lapsed 5 months', 0], ['Lapsed 30 months', 1], ['Lapsed 23 months', 0], ['Lapsed 3 years', 1]],
+    why: 'Under 24 months → renewed for the remaining period · over 24 months → pass at least M09 and M10.' },
+  { t: 'talk', lines: [['G', "And renewal <b>cannot be back-dated</b> – anything certified while the licence was lapsed is <b>illegal</b>. Speaking of which… someone signed CRSs on a lapsed licence and is running with the paperwork!", 'ap7']] },
+  { t: 'chase', veh: 'van', route: ['lSW', 'lSE', 'lE', 'lNE', 'L2', 'lNW', 'lW', 'b3E', 'b3W'], hits: 3, text: 'Stop the van carrying illegally signed CRSs! <b>Ram it 3 times.</b>', who: 'Lapsed-licence CRSs' },
+  Q('Can a licence renewal be back-dated to cover work certified while it had lapsed?', 'No – those certifications are illegal', ['Yes, if the fee is paid', 'Yes, within 24 months'], 'Slide 112: renewal cannot be back-dated; certifications in the intervening period are illegal.', 'Slide 112')
+] },
+/* ───── Licence Lagoon · J · Type ratings & training ───── */
+{ id: 'l5', c: 'J', island: 'lagoon', topic: 'ltyp', name: 'Type Rated', cash: 800, steps: [
+  { t: 'talk', lines: [
+    ['J', "Jasmine Wong, SAR-147 Training School. A licence alone isn't type-specific – you need <b>type ratings</b>, written as <b>aircraft (engine)</b>: Boeing 777 (GE90), Airbus A320 (CFM56), Airbus A320 (IAE V2500)…", 'tr1'],
+    ['J', "You may only exercise certification privileges on the <b>types endorsed</b> on your licence.", 'tr2']] },
+  { t: 'choose', time: 70, text: "Mei's licence shows <b>B1.1 – Airbus A320 (CFM56)</b>. <b>Which aircraft can she certify?</b>", opts: [
+    { loc: 'L1', label: 'A320\nwith CFM56 engines', ok: true },
+    { loc: 'L2', label: 'A320\nwith IAE V2500 engines', ok: false, why: 'A type rating is an aircraft (engine) combination – A320 (IAE V2500) is a different rating.' },
+    { loc: 'L3', label: 'B777\nwith GE90 engines', ok: false, why: 'Not endorsed on her licence.' }],
+    why: 'Only the endorsed aircraft (engine) combination: A320 (CFM56).' },
+  { t: 'collect', blind: true, time: 110, text: 'Collect the <b>3 correctly written type ratings</b> – aircraft (engine).', items: [
+    { loc: 'L4', label: 'Boeing 777\n(GE90)', ok: true },
+    { loc: 'L6', label: 'Boeing 747\n(PW4000)', ok: true },
+    { loc: 'L2', label: 'Airbus A320\n(IAE V2500)', ok: true },
+    { loc: 'L1', label: 'Boeing\n(all types)', ok: false, why: 'A type rating names a specific aircraft type and engine.' },
+    { loc: 'L3', label: 'Any widebody jet', ok: false, why: 'Not a type rating – it must be an aircraft (engine) combination.' },
+    { loc: 'L5', label: 'GE90 engine\n(any aircraft)', ok: false, why: 'The rating is the aircraft-and-engine combination, not an engine on its own.' }] },
+  Q('How is an aircraft type rating shown on a maintenance licence?', 'As an aircraft (engine) combination, e.g. Boeing 777 (GE90)', ['By manufacturer only, e.g. Boeing', 'By engine only, e.g. GE90'], 'Slide 107.', 'Slide 107')
+] },
+{ id: 'l6', c: 'J', island: 'lagoon', topic: 'ltyp', name: 'Training Day', cash: 1000, steps: [
+  { t: 'talk', lines: [
+    ['J', "Who trains whom? <b>Cat A specific task training</b> is given by a <b>SAR-145</b> maintenance organisation or a <b>SAR-147</b> training organisation.", 'tr3'],
+    ['J', "For B1 and B2, <b>type THEORY</b> training comes from a <b>SAR-147</b> school; type <b>PRACTICAL</b> training from a <b>SAR-145</b> or <b>SAR-147</b> organisation.", 'tr4'],
+    ['J', "Theory first – come to the classroom, then the practical hangar."]] },
+  { t: 'goto', loc: 'sch147', time: 70, text: 'Attend type <b>theory</b> at the <b>SAR-147 Training School</b>.' },
+  { t: 'goto', loc: 'hangar145', time: 70, text: 'Now type <b>practical</b> training at the <b>SAR-145 Training Hangar</b>.' },
+  { t: 'sort', title: 'Who provides it?', prompt: 'Which organisation can give each kind of training?', bins: ['SAR-147 only', 'SAR-145 or SAR-147'],
+    items: [['B1 aircraft type THEORY training', 0], ['B2 aircraft type THEORY training', 0], ['Aircraft type PRACTICAL training', 1], ['Cat A specific task training', 1]],
+    why: 'Type theory → SAR-147 · type practical and Cat A task training → SAR-145 or SAR-147.' },
+  { t: 'talk', lines: [['J', "Uh-oh: a 'training centre' with no approval is selling fake type-rating certificates – their truck is leaving!"]] },
+  { t: 'chase', veh: 'truck', route: ['lSE', 'lSW', 'lW', 'b3E', 'b3W'], hits: 3, slow: 0.75, text: 'Stop the fake-certificate truck! <b>Ram it 3 times.</b>', who: 'Unapproved "school"' },
+  Q('Who delivers aircraft type THEORY training for B1/B2 engineers?', 'A SAR-147 approved maintenance training organisation', ['Any SAR-145 hangar', 'The aircraft manufacturer\'s sales team'], 'Slide 109.', 'Slide 109')
+] },
+/* ───── Licence Lagoon · V · Certifying staff & privileges ───── */
+{ id: 'l7', c: 'V', island: 'lagoon', topic: 'lcrt', name: 'Licence Is Not Enough', cash: 800, steps: [
+  { t: 'talk', lines: [
+    ['V', "Vikram Das. I mentor <b>certifying staff</b> – the people who issue the <b>CRS</b> for Singapore-registered aircraft. They're the ones who need a SAR-66 AML.", 'cs1'],
+    ['V', "But an AML <b>alone</b> doesn't let you sign a CRS. You also need a <b>SAR-145 certification authorisation</b> from an approved maintenance organisation…", 'cs2'],
+    ['V', "…and <b>6 months</b> of relevant maintenance experience in the <b>preceding 2 years</b>.", 'cs3']] },
+  { t: 'check', title: 'Signing a CRS', prompt: 'What does an engineer need to sign a CRS on 9V-VBA (A320, CFM56)? Select ALL that apply.',
+    items: [['A valid SAR-66 AML in the right category', true], ['An A320 (CFM56) type rating on the licence', true], ['A SAR-145 certification authorisation', true], ['6 months of relevant experience in the last 2 years', true], ['A pilot licence', false], ['8 years of experience', false]],
+    why: 'Slides 107 and 110: valid AML with the type rating, a SAR-145 certification authorisation and 6 months\' recent experience.' },
+  { t: 'choose', time: 90, people: true, text: 'Who can certify the brake change on <b>9V-VBA, an A320 (CFM56)</b>?', opts: [
+    { loc: 'L4', label: 'SAM\nB1.1 A320 (CFM56)\nSAR-145 auth · 7 months recent', ok: true },
+    { loc: 'L5', label: 'ZOE\nB1.1 B777 (GE90)\nSAR-145 auth · 9 months recent', ok: false, why: 'Her licence is not endorsed for the A320 (CFM56).' },
+    { loc: 'L6', label: 'RAY\nB1.1 A320 (CFM56)\nlicence lapsed 2 months ago', ok: false, why: 'A lapsed licence cannot be used – certifications made with it are illegal.' }],
+    why: 'Sam has the right type rating, the SAR-145 authorisation and recent experience.' },
+  Q('Who needs a SAR-66 Aircraft Maintenance Licence?', 'Certifying staff who issue CRS for Singapore-registered aircraft', ['Every passenger-cabin crew member', 'Aircraft owners'], 'Slide 99.', 'Slide 99')
+] },
+{ id: 'l8', c: 'V', island: 'lagoon', topic: 'lcrt', name: 'Within Limits', cash: 1200, steps: [
+  { t: 'talk', lines: [
+    ['V', "An AML holder performs maintenance <b>within the scope of their category</b>, certifies release to service, works <b>within the limits of their licence and their competence</b>, and keeps up <b>ongoing training</b>.", 'cs4'],
+    ['V', "Let's see if you can spot who's staying inside their limits."]] },
+  { t: 'sort', title: 'Inside the limits?', prompt: 'Is each certification allowed?', bins: ['Allowed', 'Not allowed'],
+    items: [['Cat A holder certifies an endorsed task they personally performed', 0], ['Cat A holder certifies a task a colleague did', 1], ['B1 holder certifies avionics work needing only a simple test', 0], ['B1 holder troubleshoots an avionics fault and certifies it', 1], ['B2 holder certifies an avionics repair on their endorsed type', 0], ['Engineer certifies on a type not on their licence', 1]],
+    why: 'Stay within your category, sub-category, endorsed types and competence – Cat A only for work you personally did; B1 no avionics troubleshooting.' },
+  { t: 'goto', loc: 'examhall', time: 70, text: 'Ongoing training matters – drop in at the <b>Exam Hall</b> for a refresher module.' },
+  { t: 'talk', lines: [['V', "Bad news: an engineer has been signing far outside his licence scope – and he's just bolted. After him!"]] },
+  { t: 'chase', veh: 'follow', route: ['lSE', 'lE', 'lNE', 'L2', 'lNW', 'lW', 'b3E', 'b3W'], hits: 4, slow: 0.65, text: 'Catch the out-of-scope "certifier"! <b>Ram him 4 times.</b>', who: 'Out-of-scope certifier' },
+  Q('Which is a limitation on every AML holder?', 'Work within the limitations of the licence and their competence', ['Never take further training', 'Certify any aircraft type once licensed'], 'Slide 113.', 'Slide 113')
 ] }
 ];
 
@@ -544,6 +708,26 @@ const CEXAM = [
   Q('ADs effective on Singapore aircraft can be issued by…', 'CAAS or the CAA of the State of Design', ['Only the manufacturer', 'Only the airline'], 'Slide 93.', 'Slide 93'),
   Q('An aircraft has an applicable AD past its compliance time. Can it fly?', 'No', ['Yes, ADs are optional', 'Yes, if the SB is filed'], 'Slide 93.', 'Slide 93'),
   Q('In the 2011 B737-300 case, the failure was in…', 'Fuselage rivet lap joints (fatigue)', ['The landing gear', 'An engine fan blade'], 'Slide 96.', 'Slide 96')
+];
+
+/* Licence Lagoon: Part 66 Board exam */
+const LEXAM = [
+  Q('Which category certifies simple maintenance tasks?', 'Cat A', ['B2', 'Cat C'], 'Slide 100.', 'Slide 100'),
+  Q('Cat B1 covers maintenance on…', 'Structure, powerplant, mechanical and electrical systems', ['Only avionics', 'Only base maintenance'], 'Slide 103.', 'Slide 103'),
+  Q('Cat B2 covers…', 'Avionics and electrical systems', ['Engines only', 'Cabin furnishings only'], 'Slide 104.', 'Slide 104'),
+  Q('Cat C certifies release after…', 'Base maintenance on aircraft', ['Line maintenance only', 'Component bench repairs'], 'Slide 105.', 'Slide 105'),
+  Q('Which sub-category is helicopter turbine (B1)?', 'B1.3', ['B1.1', 'B1.4'], 'Slide 101.', 'Slide 101'),
+  Q('Can a B1 holder troubleshoot avionics systems?', 'No', ['Yes, always', 'Only on weekends'], 'Slide 103.', 'Slide 103'),
+  Q('A B1 licence automatically includes…', 'The appropriate A sub-category', ['The B2 category', 'A Cat C licence'], 'Slide 103.', 'Slide 103'),
+  Q('Minimum age for an AML applicant?', '21', ['18', '25'], 'Slide 106.', 'Slide 106'),
+  Q('Maximum validity of a SAR-66 AML?', '2 years from issue or renewal', ['1 year', '5 years'], 'Slide 106.', 'Slide 106'),
+  Q('When should you apply to renew your AML?', '1 to 3 months before expiry', ['On the day it expires', 'Any time after expiry'], 'Slide 112.', 'Slide 112'),
+  Q('A licence lapsed for 30 months needs…', 'Passes in at least modules M09 and M10', ['Only the renewal fee', 'Nothing'], 'Slide 112.', 'Slide 112'),
+  Q('A licence lapsed for 6 months is renewed…', 'For the remaining period up to 24 months from last expiry, with the 24-month fee', ['For a fresh 2 years at half fee', 'Back-dated to expiry'], 'Slide 112.', 'Slide 112'),
+  Q('Type ratings are written as…', 'Aircraft (engine), e.g. A320 (CFM56)', ['Engine only', 'Manufacturer only'], 'Slide 107.', 'Slide 107'),
+  Q('Type THEORY training for B1/B2 is given by…', 'A SAR-147 training organisation', ['Any airline', 'CAAS directly'], 'Slide 109.', 'Slide 109'),
+  Q('Besides an AML, what does an engineer need to issue a CRS?', 'A SAR-145 certification authorisation', ['A C of A', 'A pilot licence'], 'Slide 110.', 'Slide 110'),
+  Q('Recent experience required for certifying staff?', '6 months in the preceding 2 years', ['1 month in the last year', '8 years'], 'Slide 110.', 'Slide 110')
 ];
 
 /* Final Licence Board exam + Records Desk question bank */
